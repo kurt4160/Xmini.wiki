@@ -2,7 +2,7 @@ Anlegen der notwendigen Klassen bzw. Erweiterung der bestehenden Klassen und Mig
 Optional Erweiterung der ApplicationDbContext Klasse für eine Fluent-API-Konfiguration
 ### ApplicationUser
 Verwenden der Klasse ApplicationUser die von IdentityUser ableitet. In dieser werden die zusätzlichen Properties des Users definiert.
-Erweiterung um die Properties: Location, ProfilePicture, BackgroundPicture
+Erweiterung um die Properties: Location, ProfilePicture, ProfilePictureContentType, BackgroundPicture, BackgroundPictureContentType
 
 todo ContentType der Bilder
 ```
