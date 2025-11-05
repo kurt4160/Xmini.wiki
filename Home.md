@@ -15,3 +15,5 @@ Die Applikation wird Schritt für Schritt weiter entwickelt.
 [Schritt 7:](https://github.com/kurt4160/Xmini/wiki/Schritt-7-%E2%80%90-Bilder-in-Tweets) Einem Tweet ein Bild hinzufügen
 
 [Schritt 8:](https://github.com/kurt4160/Xmini/wiki/Schritt-8-%E2%80%90-Eine-eigene-User-Page) Eine Page zur Anzeige der Userdaten
+
+[Schritt 9:](https://github.com/kurt4160/Xmini/wiki/Schritt-9-%E2%80%90-Bilder-f%C3%BCr-den-User) Header- und Profilbild
