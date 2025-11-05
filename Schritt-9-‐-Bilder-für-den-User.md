@@ -103,3 +103,100 @@ namespace Xmini.Tools
     }
 }
 ```
+Bevor das hochgeladene Bild in der Datenbank gespeichert wird, wird es auf die passende Größe skaliert und beschnitten.
+```
+// Browser-seitiges Skalieren: RequestImageFileAsync skaliert auf das angegebene Begrenzungsrechteck.
+var resized = await file.RequestImageFileAsync(file.ContentType, 1024, 768);
+
+using var ms = new MemoryStream();
+await resized.OpenReadStream(_maxFileSize).CopyToAsync(ms);
+// Bild zuschneiden (unten abschneiden)
+User.BackgroundPicture = ImageProcessing.CropTop(ms.ToArray(), resized.ContentType);
+```
+#### Speichern der Bilder
+Der User wurde im OnInitializedAsync() geladen. Der DbContext dazu existiert später nicht mehr. Das User Objekt ist nicht mehr mit dem DbContext des EF verbunden. Das modifizierte User Objekt muss einem DbContext erst wieder hinzugefügt werden.
+```
+ApplicationDbContext dbContext = await Factory.CreateDbContextAsync();
+dbContext.Attach(User);
+dbContext.Entry(User).State = EntityState.Modified;
+await dbContext.SaveChangesAsync();
+```
+### Darstellung der Bilder
+Für die Darstellung wird CSS verwendet. Der Header der UserInfo Page wird um die zwei Images erweitert
+```
+@if (User.BackgroundPicture != null)
+{
+    <div class="user-header">
+        <img src="@BackgroundImageSource" alt="Headerbild" class="header-img" />
+        <div class="avatar-wrap">
+            <img src="@ProfileImageSource" alt="Avatar" class="avatar-img" />
+        </div>
+    </div>
+}
+<div class="fw-bold mt-6">@User.UserName</div>
+```
+Um Styles für eine Page zu verwenden wird ein neues File im gleichen Verzeichnis wie die Page angelegt. Das File heißt genau so wie die Page und hat als Extension .css. In dem Fall also  UserInfo.razor.css
+
+Im Visual Studio wird das File unter der Page angezeigt.
+
+Der Vorteil dieser Methode ist, dass es zu keinen Namenskonflikten kommen kann wenn in verschiedenen Pages Styles mit gleichem Namen verwendet werden. Im Debugger ist nach Änderungen im CSS immer die Page mit STRG+F5 neu zuladen.
+
+Die Styles hat chatGPT angelegt
+```
+/* Container für den Header (Positioning-Context) */
+.user-header {
+    position: relative;
+    /* optional: max-breite für zentriertes Layout */
+    width: 100%;
+}
+
+/* Breites Header-Bild:
+   - aspect-ratio sorgt für Höhe / Proportion
+   - object-fit: cover schneidet das Bild zur besseren Ansicht */
+:global(.header-img), .header-img {
+    width: 100%;
+    aspect-ratio: 21 / 9; /* Beispiel: sehr breiter Header */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Avatar-Größe als CSS-Variable, responsiv mit clamp()
+   clamp(Min, Preferred, Max) -> Min 56px, bevorzugt 12vw, Max 140px */
+:root {
+    --avatar-size: clamp(56px, 12vw, 140px);
+}
+
+/* Wrapper, der das Avatar absolut positioniert */
+.avatar-wrap {
+    position: absolute;
+    left: 1.25rem; /* Abstand vom linken Rand (anpassbar) */
+    bottom: 0;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    z-index: 5; /* über dem Header-Bild */
+    pointer-events: none; /* optional: macht Avatar nicht klickbar, entferne wenn Klick gewünscht */
+    transform: translateY(50%); /* Korrigiert Position in manchen Kombinationen */
+}
+
+/* Rundes Avatar-Bild */
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid #fff; /* weiße Umrandung wie im Beispiel */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    background-color: #fff; /* fallback falls Bild transparent/ lädt */
+    pointer-events: auto; /* falls Avatar doch klickbar sein soll */
+}
+
+/* Kleiner Bildschirm: weniger Abstand links (optional) */
+@media (max-width: 480px) {
+    .avatar-wrap {
+        left: 0.75rem;
+        --avatar-size: clamp(48px, 18vw, 96px);
+    }
+}
+```
