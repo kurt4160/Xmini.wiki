@@ -200,3 +200,20 @@ Die Styles hat chatGPT angelegt
     }
 }
 ```
+### Aktualisieren der Bilder
+Da sich die Url der Bilder nicht ändert wenn diese aktualisiert werden, wird an die Url noch eine "Versionsnummer" angehängt. Diese ist der aktuelle Timestamp. Wenn sich das Bild geändert hat wird die Url mit einem neuen Timestamp aktualisiert und das neue Bild wird geladen.
+```
+<img src="@BackgroundImageSource" alt="Headerbild" class="header-img" />
+```
+```
+private string BackgroundImageSource => $"/images/background/{User?.Id}?v={_backgroundImageVersion}";
+```
+```
+private string _profileImageVersion = DateTime.UtcNow.Ticks.ToString();
+```
+```
+await dbContext.SaveChangesAsync();
+// Versions-String aktualisieren, damit das neue Bild angezeigt wird
+_backgroundImageVersion = DateTime.UtcNow.Ticks.ToString();
+StateHasChanged();
+```
