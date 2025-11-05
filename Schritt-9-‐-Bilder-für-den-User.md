@@ -122,6 +122,7 @@ dbContext.Entry(User).State = EntityState.Modified;
 await dbContext.SaveChangesAsync();
 ```
 ### Darstellung der Bilder
+#### CSS Spielerei
 Für die Darstellung wird CSS verwendet. Der Header der UserInfo Page wird um die zwei Images erweitert
 ```
 @if (User.BackgroundPicture != null)
@@ -199,6 +200,32 @@ Die Styles hat chatGPT angelegt
         --avatar-size: clamp(48px, 18vw, 96px);
     }
 }
+```
+#### Neue REST Services für Bilder
+Um die Bilder zu laden werden analog zu den Tweet Bilder zwei zusätzliche REST Services angelegt
+```
+app.MapGet("/images/background/{userid}", async (string userid, IDbContextFactory<ApplicationDbContext> factory) =>
+{
+    ApplicationDbContext dbContext = await factory.CreateDbContextAsync();
+    var user = await dbContext.Users.FindAsync(userid);
+    if (user == null || user.BackgroundPicture == null || user.BackgroundPictureContentType == null)
+    {
+        return Results.NotFound();
+    }
+    return Results.File(user.BackgroundPicture, user.BackgroundPictureContentType);
+});
+```
+```
+app.MapGet("/images/profile/{userid}", async (string userid, IDbContextFactory<ApplicationDbContext> factory) =>
+{
+    ApplicationDbContext dbContext = await factory.CreateDbContextAsync();
+    var user = await dbContext.Users.FindAsync(userid);
+    if (user == null || user.ProfilePicture == null || user.ProfilePictureContentType == null)
+    {
+        return Results.NotFound();
+    }
+    return Results.File(user.ProfilePicture, user.ProfilePictureContentType);
+});
 ```
 ### Aktualisieren der Bilder
 Da sich die Url der Bilder nicht ändert wenn diese aktualisiert werden, wird an die Url noch eine "Versionsnummer" angehängt. Diese ist der aktuelle Timestamp. Wenn sich das Bild geändert hat wird die Url mit einem neuen Timestamp aktualisiert und das neue Bild wird geladen.
