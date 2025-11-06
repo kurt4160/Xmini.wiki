@@ -9,7 +9,7 @@ public string? Id { get; set; }
 Ein Großteil des Codes und des Layouts kann aus der Home Page übernommen werden. Später werden wir das in einer Komponente wiederverwendbar abbilden.
 LoadTweets wird entsprechend angepasst, sodass nur die Tweets des Users gelesen werden:
 ```
-private async Task LoadTweets()
+private async Task LoadTweetsAsync()
 {
     ApplicationDbContext dbContext = await Factory.CreateDbContextAsync();
     // Letzte 10 Tweets des Users laden, sortiert nach Erstellungsdatum absteigend
