@@ -3,13 +3,13 @@ Der Button soll den Tweet liken oder das Like entfernen wenn es bereist vom User
 Button in anderem Style und Text mit Like im Razor hinzufügen
 ```
 <div>
-    <button class="btn btn-secondary" @onclick="() => OnLikeTweet(tweet)">Like</button>
+    <button class="btn btn-secondary" @onclick="() => OnLikeTweetAsync(tweet)">Like</button>
     @((tweet.Likes?.Count) ?? 0)
 </div>
 ```
 Methode OnLikeTweet hinzufügen
 ```
-private async Task OnLikeTweet(Tweet tweet)
+private async Task OnLikeTweetAsync(Tweet tweet)
 {
     ApplicationDbContext dbContext = await Factory.CreateDbContextAsync();
     var newLike = new Like
