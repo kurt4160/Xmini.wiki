@@ -24,7 +24,7 @@ using var ms = new MemoryStream();
 await resized.OpenReadStream(_maxFileSize).CopyToAsync(ms);
 _modelTweet.Image = ms.ToArray();
 ```
-Die Vorschau des Bildes wird als base64 direkt im <image> eingebettet:
+Die Vorschau des Bildes wird als base64 direkt im html eingebettet:
 ```
 <img src="@ImagePreview" alt="Vorschau" class="img-thumbnail" style="max-width:500px;" />
 ...
