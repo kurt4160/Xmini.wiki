@@ -65,7 +65,7 @@ Die Liste der Tweets etwas schöner darstellen:
                         </div>
                         @if (tweet.ApplicationUserId != _userId)
                         {
-                            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => OnFollowUser(tweet)">
+                            <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => OnFollowUserAsync(tweet)">
                                 @* Prüfen, ob der aktuelle Benutzer dem Tweet-Ersteller folgt und entsprechend den Button-Text anpassen *@
                                 @if (dbContext.Followers.Any(f => f.FollowerUserId == _userId && f.FollowsUserId == tweet.ApplicationUserId))
                                 {
@@ -87,7 +87,7 @@ Die Liste der Tweets etwas schöner darstellen:
                     </div>
                     @* Zeile 3: Button (links) *@
                     <div>
-                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => OnLikeTweet(tweet)">Like</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="() => OnLikeTweetAsync(tweet)">Like</button>
                         @((tweet.Likes?.Count) ?? 0)
                     </div>
                 </div>
@@ -98,7 +98,7 @@ Die Liste der Tweets etwas schöner darstellen:
 ```
 Methode OnFollowUser implementieren
 ```
-private async Task OnFollowUser(Tweet tweet)
+private async Task OnFollowUserAsync(Tweet tweet)
 {
     ApplicationDbContext dbContext = await Factory.CreateDbContextAsync();
     // Prüfen, ob der aktuelle Benutzer dem Tweet-Ersteller bereits folgt
