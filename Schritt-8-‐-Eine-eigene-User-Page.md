@@ -7,7 +7,7 @@ Neue Razor Page UserInfo.razor anlegen. Diese wird über eine Url aufgerufen in 
 public string? Id { get; set; }
 ```
 Ein Großteil des Codes und des Layouts kann aus der Home Page übernommen werden. Später werden wir das in einer Komponente wiederverwendbar abbilden.
-LoadTweets wird entsprechend angepasst, sodass nur die Tweets des Users gelesen werden:
+LoadTweetsAsync wird entsprechend angepasst, sodass nur die Tweets des Users gelesen werden:
 ```
 private async Task LoadTweetsAsync()
 {
