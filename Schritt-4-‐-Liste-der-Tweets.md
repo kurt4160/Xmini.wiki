@@ -5,7 +5,7 @@ private List<Tweet>? _modelLastTweets;
 ```
 Eine Methode um die letzten 10 Tweets zu laden
 ```
-private async Task LoadTweets()
+private async Task LoadTweetsAsync()
 {
     ApplicationDbContext dbContext = await Factory.CreateDbContextAsync();
     // Letzte 10 Tweets laden, sortiert nach Erstellungsdatum absteigend
@@ -24,7 +24,7 @@ Die Tweets sollen beim Initialiseren der Page und nach dem Speichern geladen wer
 ```
 protected override async Task OnInitializedAsync()
 {
-    await LoadTweets();
+    await LoadTweetsAsync();
     await base.OnInitializedAsync();
 }
 ```
